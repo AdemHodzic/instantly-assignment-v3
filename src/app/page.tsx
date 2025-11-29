@@ -1,14 +1,22 @@
-import React from 'react';
-import { desc } from 'drizzle-orm';
-import { db } from '@/lib/database';
-import { emails } from '@/lib/schema';
-import ClientPage from '@/app/client-page';
+import React from "react";
+import ClientPage from "@/app/client-page";
 
-export default async function Home() {
-  const emailListDef = await db.select().from(emails).orderBy(desc(emails.createdAt));
+export default async function Home({
+  searchParams,
+}: {
+  searchParams: {
+    search?: string;
+  };
+}) {
+  const { search } = await searchParams;
 
-  return (
-    <ClientPage emails={emailListDef} />
-  );
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const url = new URL(`${baseUrl}/api/emails`);
+  if (search) {
+    url.searchParams.set("search", search);
+  }
+  const response = await fetch(url);
+  const emailList = await response.json();
+
+  return <ClientPage emails={emailList} />;
 }
-

@@ -26,7 +26,6 @@ const eslintConfig = [
       'semi': [ 'error', 'always' ],
       'no-trailing-spaces': 'error',
       'eol-last': [ 'error', 'always' ],
-      'indent': [ 'error', 2 ],
       'object-curly-spacing': [ 'error', 'always' ],
     },
   },

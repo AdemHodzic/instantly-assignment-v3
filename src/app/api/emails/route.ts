@@ -21,12 +21,14 @@ export async function GET(req: NextRequest): Promise<Response> {
     .select()
     .from(emails)
     .where(
-      or(
-        like(emails.subject, `%${search}%`),
-        like(emails.content, `%${search}%`),
-        like(emails.from, `%${search}%`),
-        like(emails.to, `%${search}%`)
-      )
+      search !== null
+        ? or(
+            like(emails.subject, `%${search}%`),
+            like(emails.content, `%${search}%`),
+            like(emails.from, `%${search}%`),
+            like(emails.to, `%${search}%`)
+          )
+        : undefined
     )
     .orderBy(desc(emails.createdAt));
 
