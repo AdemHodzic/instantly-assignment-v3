@@ -24,7 +24,6 @@ const eslintConfig = [
   {
     rules: {
       'semi': [ 'error', 'always' ],
-      'comma-dangle': [ 'error', 'always-multiline' ],
       'no-trailing-spaces': 'error',
       'eol-last': [ 'error', 'always' ],
       'indent': [ 'error', 2 ],

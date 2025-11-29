@@ -1,22 +1,20 @@
 "use client";
 
-import { Email } from "@/lib/schema";
 import {
   Dialog,
   DialogTitle,
   DialogProps,
-  TextField,
   DialogContent,
   Box,
-  Paper,
   InputBase,
-  Typography,
   Divider,
   Button,
   Avatar,
   Chip,
 } from "@mui/material";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { EmailDirection } from "@/lib/schema";
 
 interface ComposeNewEmailDialogProps extends DialogProps {
   open: boolean;
@@ -25,6 +23,7 @@ interface ComposeNewEmailDialogProps extends DialogProps {
 
 const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
   const { open, onClose, ...other } = props;
+  const router = useRouter();
 
   const [newEmail, setNewEmail] = useState({
     to: "",
@@ -40,11 +39,32 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
   const wrappedClose = () => {
     setShowCc(false);
     setShowBcc(false);
+    setNewEmail({
+      to: "",
+      cc: [] as string[],
+      bcc: [] as string[],
+      subject: "",
+      content: "",
+    });
 
     onClose();
   };
 
-  const onSendEmail = () => {};
+  const onSendEmail = async () => {
+    const response = await fetch("/api/emails", {
+      method: "POST",
+      body: JSON.stringify({
+        ...newEmail,
+        from: "test@test.com", // TODO: Get this from logged in user in the future
+        direction: EmailDirection.OUTGOING,
+      }),
+    });
+
+    if (response.ok) {
+      wrappedClose();
+      router.refresh();
+    }
+  };
 
   const onKeyDownForBccInput = (
     event: React.KeyboardEvent<HTMLInputElement>
