@@ -1,0 +1,198 @@
+"use client";
+
+import { Email } from "@/lib/schema";
+import {
+  Dialog,
+  DialogTitle,
+  DialogProps,
+  TextField,
+  DialogContent,
+  Box,
+  Paper,
+  InputBase,
+  Typography,
+  Divider,
+  Button,
+  Avatar,
+  Chip,
+} from "@mui/material";
+import { useState } from "react";
+
+interface ComposeNewEmailDialogProps extends DialogProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
+  const { open, onClose, ...other } = props;
+
+  const [newEmail, setNewEmail] = useState({
+    to: "",
+    cc: [] as string[],
+    bcc: [] as string[],
+    subject: "",
+    content: "",
+  });
+
+  const [showCc, setShowCc] = useState(false);
+  const [showBcc, setShowBcc] = useState(false);
+
+  const wrappedClose = () => {
+    setShowCc(false);
+    setShowBcc(false);
+
+    onClose();
+  };
+
+  const onSendEmail = () => {};
+
+  const onKeyDownForBccInput = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (event.key === "Enter") {
+      setNewEmail({
+        ...newEmail,
+        bcc: [...newEmail.bcc, event.currentTarget.value],
+      });
+      event.currentTarget.value = "";
+    }
+  };
+
+  const onKeyDownForCcInput = (
+    event: React.KeyboardEvent<HTMLInputElement>
+  ) => {
+    if (event.key === "Enter") {
+      setNewEmail({
+        ...newEmail,
+        cc: [...newEmail.cc, event.currentTarget.value],
+      });
+      event.currentTarget.value = "";
+    }
+  };
+
+  return (
+    <Dialog open={open} onClose={wrappedClose} {...other}>
+      <DialogTitle>Compose New Email</DialogTitle>
+      <DialogContent>
+        <Box
+          sx={{ display: "flex", flexDirection: "column", gap: 1, width: 400 }}
+        >
+          <Box
+            sx={{
+              p: "2px 4px",
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
+            <InputBase
+              sx={{ ml: 1, flex: 1, minWidth: 150 }}
+              placeholder="To"
+              inputProps={{ "aria-label": "to" }}
+              value={newEmail.to}
+              onChange={(event) =>
+                setNewEmail({ ...newEmail, to: event.target.value })
+              }
+            />
+
+            {!showCc && (
+              <Button variant="text" onClick={() => setShowCc(true)}>
+                Cc
+              </Button>
+            )}
+            {!showCc && !showBcc && <Divider orientation="vertical" flexItem />}
+            {!showBcc && (
+              <Button variant="text" onClick={() => setShowBcc(true)}>
+                Bcc
+              </Button>
+            )}
+          </Box>
+
+          {showCc && (
+            <Box
+              sx={{
+                p: "2px 4px",
+                display: "flex",
+                alignItems: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              {newEmail.cc.map((cc) => (
+                <Chip
+                  sx={{ mr: 0.5, mb: 0.5 }}
+                  avatar={<Avatar>{cc[0].toUpperCase()}</Avatar>}
+                  label={cc}
+                  key={cc}
+                />
+              ))}
+              <InputBase
+                sx={{ ml: 1, flex: 1, minWidth: 150 }}
+                placeholder="Cc"
+                inputProps={{ "aria-label": "cc" }}
+                onKeyDown={onKeyDownForCcInput}
+              />
+            </Box>
+          )}
+
+          {showBcc && (
+            <Box
+              sx={{
+                p: "2px 4px",
+                display: "flex",
+                alignItems: "center",
+                flexWrap: "wrap",
+              }}
+            >
+              {newEmail.bcc.map((bcc) => (
+                <Chip
+                  sx={{ mr: 0.5, mb: 0.5 }}
+                  avatar={<Avatar>{bcc[0].toUpperCase()}</Avatar>}
+                  label={bcc}
+                  key={bcc}
+                />
+              ))}
+              <InputBase
+                sx={{ ml: 1, flex: 1, minWidth: 150 }}
+                placeholder="Bcc"
+                inputProps={{ "aria-label": "bcc" }}
+                onKeyDown={onKeyDownForBccInput}
+              />
+            </Box>
+          )}
+
+          <Divider />
+
+          <InputBase
+            sx={{ ml: 1, flex: 1 }}
+            placeholder="Subject"
+            inputProps={{ "aria-label": "subject" }}
+            value={newEmail.subject}
+            onChange={(event) =>
+              setNewEmail({ ...newEmail, subject: event.target.value })
+            }
+          />
+
+          <Divider />
+
+          <InputBase
+            sx={{ ml: 1, flex: 1 }}
+            placeholder="Content"
+            inputProps={{ "aria-label": "to" }}
+            value={newEmail.content}
+            onChange={(event) =>
+              setNewEmail({ ...newEmail, content: event.target.value })
+            }
+            multiline
+            rows={10}
+          />
+
+          <Button variant="contained" color="primary" onClick={onSendEmail}>
+            Send Email
+          </Button>
+        </Box>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ComposeNewEmailDialog;

@@ -23,7 +23,6 @@ const eslintConfig = [
   // Use single quotes instead of double quotes
   {
     rules: {
-      'quotes': [ 'error', 'single', { 'avoidEscape': true } ],
       'semi': [ 'error', 'always' ],
       'comma-dangle': [ 'error', 'always-multiline' ],
       'no-trailing-spaces': 'error',
