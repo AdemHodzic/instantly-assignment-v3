@@ -6,7 +6,7 @@ import { NextRequest } from "next/server";
 export async function POST(req: NextRequest): Promise<Response> {
   const emailData: EmailData = await req.json();
   const threadId = crypto.randomUUID();
-  emailData.threadId = threadId;
+  emailData.threadId = emailData.threadId || threadId;
 
   const email = await db.insert(emails).values(emailData).returning();
 
