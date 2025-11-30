@@ -63,12 +63,21 @@ export default function ClientPage(props: ClientPageProps) {
     setSearchTerm(e.target.value);
   };
 
-  const handleEmailClick = (email: Email) => {
+  const handleEmailClick = async (email: Email) => {
     if (selectedEmail?.id === email.id) {
       setSelectedEmail(null);
     } else {
       setSelectedEmail(email);
     }
+
+    await fetch(`/api/emails/${email.id}/read`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    router.refresh();
   };
 
   return (
