@@ -1,6 +1,6 @@
 import { db } from "@/lib/database";
-import { EmailData, emails } from "@/lib/schema";
-import { desc, like, or } from "drizzle-orm";
+import { EmailData, EmailDirection, emails } from "@/lib/schema";
+import { and, desc, eq, like, or } from "drizzle-orm";
 import { NextRequest } from "next/server";
 
 export async function POST(req: NextRequest): Promise<Response> {
@@ -21,14 +21,17 @@ export async function GET(req: NextRequest): Promise<Response> {
     .select()
     .from(emails)
     .where(
-      search !== null
-        ? or(
-            like(emails.subject, `%${search}%`),
-            like(emails.content, `%${search}%`),
-            like(emails.from, `%${search}%`),
-            like(emails.to, `%${search}%`)
-          )
-        : undefined
+      and(
+        eq(emails.direction, EmailDirection.INCOMING),
+        search !== null
+          ? or(
+              like(emails.subject, `%${search}%`),
+              like(emails.content, `%${search}%`),
+              like(emails.from, `%${search}%`),
+              like(emails.to, `%${search}%`)
+            )
+          : undefined
+      )
     )
     .orderBy(desc(emails.createdAt));
 

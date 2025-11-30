@@ -10,6 +10,7 @@ import {
   Typography,
   Paper,
   Button,
+  Link,
 } from "@mui/material";
 import InboxIcon from "@mui/icons-material/Inbox";
 import StarIcon from "@mui/icons-material/Star";
@@ -55,35 +56,41 @@ const Sidebar: React.FC = (props) => {
         {/* Navigation */}
         <Box sx={{ flex: 1, p: 1 }}>
           <MenuList sx={{ p: 0 }}>
-            <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
-              <ListItemIcon sx={{ minWidth: 40 }}>
-                <InboxIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText
-                primary="Inbox"
-                primaryTypographyProps={{ fontWeight: 500 }}
-              />
-            </MenuItem>
+            <Link href="/">
+              <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
+                <ListItemIcon sx={{ minWidth: 40 }}>
+                  <InboxIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary="Inbox"
+                  primaryTypographyProps={{ fontWeight: 500 }}
+                />
+              </MenuItem>
+            </Link>
 
-            <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
-              <ListItemIcon sx={{ minWidth: 40 }}>
-                <StarIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText
-                primary="Important"
-                primaryTypographyProps={{ fontWeight: 500 }}
-              />
-            </MenuItem>
+            <Link href="/important">
+              <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
+                <ListItemIcon sx={{ minWidth: 40 }}>
+                  <StarIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary="Important"
+                  primaryTypographyProps={{ fontWeight: 500 }}
+                />
+              </MenuItem>
+            </Link>
 
-            <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
-              <ListItemIcon sx={{ minWidth: 40 }}>
-                <SendIcon fontSize="small" />
-              </ListItemIcon>
-              <ListItemText
-                primary="Sent"
-                primaryTypographyProps={{ fontWeight: 500 }}
-              />
-            </MenuItem>
+            <Link href="/sent">
+              <MenuItem sx={{ borderRadius: 2, mb: 0.5 }}>
+                <ListItemIcon sx={{ minWidth: 40 }}>
+                  <SendIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText
+                  primary="Sent"
+                  primaryTypographyProps={{ fontWeight: 500 }}
+                />
+              </MenuItem>
+            </Link>
 
             <Divider sx={{ my: 2 }} />
 
