@@ -103,6 +103,7 @@ const Sidebar: React.FC = (props) => {
             variant="contained"
             color="primary"
             onClick={() => setIsComposeEmailModalOpen(true)}
+            data-testid="compose-new-email-button"
           >
             + Compose New Email
           </Button>

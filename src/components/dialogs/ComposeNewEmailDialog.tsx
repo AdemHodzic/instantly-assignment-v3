@@ -91,7 +91,12 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
   };
 
   return (
-    <Dialog open={open} onClose={wrappedClose} {...other}>
+    <Dialog
+      open={open}
+      onClose={wrappedClose}
+      {...other}
+      data-testid="compose-new-email-dialog"
+    >
       <DialogTitle>Compose New Email</DialogTitle>
       <DialogContent>
         <Box
@@ -116,13 +121,21 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
             />
 
             {!showCc && (
-              <Button variant="text" onClick={() => setShowCc(true)}>
+              <Button
+                data-testid="cc-button"
+                variant="text"
+                onClick={() => setShowCc(true)}
+              >
                 Cc
               </Button>
             )}
             {!showCc && !showBcc && <Divider orientation="vertical" flexItem />}
             {!showBcc && (
-              <Button variant="text" onClick={() => setShowBcc(true)}>
+              <Button
+                data-testid="bcc-button"
+                variant="text"
+                onClick={() => setShowBcc(true)}
+              >
                 Bcc
               </Button>
             )}
@@ -136,9 +149,11 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
                 alignItems: "center",
                 flexWrap: "wrap",
               }}
+              data-testid="cc-box"
             >
               {newEmail.cc.map((cc) => (
                 <Chip
+                  className="cc-chip"
                   sx={{ mr: 0.5, mb: 0.5 }}
                   avatar={<Avatar>{cc[0].toUpperCase()}</Avatar>}
                   label={cc}
@@ -146,6 +161,7 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
                 />
               ))}
               <InputBase
+                data-testid="cc-input"
                 sx={{ ml: 1, flex: 1, minWidth: 150 }}
                 placeholder="Cc"
                 inputProps={{ "aria-label": "cc" }}
@@ -162,9 +178,11 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
                 alignItems: "center",
                 flexWrap: "wrap",
               }}
+              data-testid="bcc-box"
             >
               {newEmail.bcc.map((bcc) => (
                 <Chip
+                  className="bcc-chip"
                   sx={{ mr: 0.5, mb: 0.5 }}
                   avatar={<Avatar>{bcc[0].toUpperCase()}</Avatar>}
                   label={bcc}
@@ -172,6 +190,7 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
                 />
               ))}
               <InputBase
+                data-testid="bcc-input"
                 sx={{ ml: 1, flex: 1, minWidth: 150 }}
                 placeholder="Bcc"
                 inputProps={{ "aria-label": "bcc" }}
