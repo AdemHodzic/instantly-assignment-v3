@@ -6,6 +6,7 @@ const config = {
   testEnvironment: 'node',
   setupFilesAfterEnv: ['<rootDir>/jest.node.setup.js'],
   testMatch: ['**/api/**/*.test.ts', '**/app/api/**/*.test.ts'],
+  testPathIgnorePatterns: ['/e2e/'],
   reporters: [
     'default',
     [

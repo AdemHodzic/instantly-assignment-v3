@@ -3,6 +3,7 @@ module.exports = {
     '<rootDir>/jest.node.config.js',
     '<rootDir>/jest.react.config.js',
   ],
+  testMatch: ['<rootDir>/src/**/*.spec.ts'],
   reporters: [
     'default',
     [
