@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test": "rm -rf ./sqlite.test.db && NODE_ENV=test npm run db:init && jest --passWithNoTests",
+    "test:e2e": "playwright test",
     "db:push": "drizzle-kit push",
     "db:seed": "tsx database/seed.ts",
     "db:init": "npm run db:push && npm run db:seed"
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@playwright/test": "^1.57.0",
     "@testing-library/jest-dom": "^6.8.0",
     "@testing-library/react": "^16.3.0",
     "@types/jest": "^30.0.0",
