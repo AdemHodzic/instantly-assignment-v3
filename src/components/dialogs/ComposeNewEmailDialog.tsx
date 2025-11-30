@@ -57,6 +57,8 @@ const ComposeNewEmailDialog: React.FC<ComposeNewEmailDialogProps> = (props) => {
         ...newEmail,
         from: "test@test.com", // TODO: Get this from logged in user in the future
         direction: EmailDirection.OUTGOING,
+        isRead: true,
+        isImportant: false,
       }),
     });
 
